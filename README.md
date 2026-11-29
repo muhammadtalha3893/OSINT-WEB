@@ -88,25 +88,32 @@ Numbers served live from `GET /api/health`:
 ---
 
 ## 🚀 Quick Start
+## 🚀 Quick Start
 
 ```bash
-# 1 · Clone the repository
 git clone https://github.com/muhammadtalha3893/OSINT-WEB.git
 cd OSINT-WEB
-
-# 2 · Install dependencies
 npm install
-
-# 3 · Configure (never commit .env or *.db)
-cp .env.example .env
-
-# 4 · Run
-npm run dev        # development
-npm start          # production
+npm run dev
 ```
 
-Then open `http://localhost:3000`, enter **your own** identity, pass the consent gate, and watch results stream.
+Open `http://localhost:5173`.
 
+**Configuration** — create `.env` from the example (never commit `.env`):
+```bash
+cp .env.example .env
+```
+```env
+# Point the frontend at a live API (deployment or your own backend)
+VITE_API_BASE=https://osint-web-zv8d.arcada.app
+```
+
+> **Note:** this repository contains the OSINT-WEB **frontend** (React + Vite).
+> The scan engine API (`/api/scans`, `/api/scan-stream`, …) is served by the
+> backend deployment. Set `VITE_API_BASE` to a running instance.
+
+**Scripts:** `npm run dev` (development) · `npm run build` (type-check + build) ·
+`npm run lint` (ESLint) · `npm run preview` (preview production build)
 **Requirements:** Node.js ≥ 18 · no external API keys required for read endpoints
 
 ---
