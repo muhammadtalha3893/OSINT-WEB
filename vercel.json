@@ -1,0 +1,25 @@
+{
+  "redirects": [
+    {
+      "source": "/app",
+      "destination": "/scan",
+      "statusCode": 301
+    },
+    {
+      "source": "/app/map",
+      "destination": "/scan",
+      "statusCode": 301
+    },
+    {
+      "source": "/map",
+      "destination": "/scan",
+      "statusCode": 301
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
